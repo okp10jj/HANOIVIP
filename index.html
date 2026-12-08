@@ -124,7 +124,7 @@ p, li { color: var(--muted); }
 /* Homepage layout */
 .home { width: min(100% - 2rem, 57rem); --banner-height: clamp(5.5rem, 13vw, 7rem); }
 .home-masthead { padding-block: clamp(1.35rem, 4vw, 2.6rem); text-align: center; }
-.home-masthead .brand, .home-footer .brand { font-size: clamp(1.55rem, 4vw, 2.25rem); }
+.home-masthead .brand { font-size: clamp(1.55rem, 4vw, 2.25rem); }
 .home-menu { display: grid; gap: clamp(.65rem, 2vw, 1.1rem); }
 .home-menu { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-block: clamp(.75rem, 2vw, 1.2rem) clamp(1.4rem, 4vw, 2.6rem); }
 .home-tile {
@@ -225,7 +225,9 @@ p, li { color: var(--muted); }
 .footer-casino-note {
   margin: .1rem 0;
   color: var(--gold);
-  font-size: clamp(1.15rem, 4.4vw, 1.65rem);
+  font-size: clamp(1.6rem, 6.5vw, 2.7rem);
+  line-height: 1.25;
+  text-wrap: balance;
   font-weight: 700;
 }
 @supports (background-clip: text) {
@@ -244,6 +246,8 @@ p, li { color: var(--muted); }
 @media (prefers-reduced-motion: reduce) {
   .footer-casino-note { animation: none; }
 }
+
+
 
 </style>
 </head>
@@ -293,10 +297,12 @@ p, li { color: var(--muted); }
     </section>
   </main>
   <footer class="site-footer home-footer">
-    <div class="wrap footer-inner"><span class="brand">HANOI <span>VIP</span></span><p class="footer-casino-note">하노이 유일한 실카 카지노 서비스</p><a href="#top">맨 위로 ↑</a></div>
+    <div class="wrap footer-inner"><p class="footer-casino-note">하노이 유일한 실카 카지노 서비스</p><a href="#top">맨 위로 ↑</a></div>
   </footer>
 </body>
 </html>
+
+
 
 
 
