@@ -113,9 +113,9 @@ p, li { color: var(--muted); }
 .card ul { padding-left: 1.2rem; }
 
 /* Homepage layout */
-.home { width: min(100% - 2rem, 57rem); }
+.home { width: min(100% - 2rem, 57rem); --banner-height: clamp(5.5rem, 13vw, 7rem); }
 .home-masthead { padding-block: clamp(1.35rem, 4vw, 2.6rem); text-align: center; }
-.home-masthead .brand { font-size: clamp(1.55rem, 4vw, 2.25rem); }
+.home-masthead .brand, .home-footer .brand { font-size: clamp(1.55rem, 4vw, 2.25rem); }
 .home-menu { display: grid; gap: clamp(.65rem, 2vw, 1.1rem); }
 .home-menu { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-block: clamp(.75rem, 2vw, 1.2rem) clamp(1.4rem, 4vw, 2.6rem); }
 .home-tile {
@@ -126,8 +126,8 @@ p, li { color: var(--muted); }
   overflow: hidden;
   width: 100%;
   min-width: 0;
-  min-height: 6.85rem;
-  aspect-ratio: 2 / 1;
+  min-height: 8.5rem;
+  aspect-ratio: 3 / 2;
   padding: clamp(.65rem, 2.5vw, 1.35rem);
   background: #191611;
   border: 1px solid var(--line);
@@ -142,28 +142,33 @@ p, li { color: var(--muted); }
 }
 .home-tile:hover { border-color: var(--gold); }
 .home-tile:hover .tile-title { color: var(--gold); }
-.tile-title { font-size: clamp(.95rem, 3.6vw, 1.65rem); line-height: 1.24; }
+.tile-title { font-size: clamp(1.02rem, 3.8vw, 1.8rem); line-height: 1.24; }
 .tile-arrow { position: absolute; top: .65rem; right: .75rem; color: #fff3d7; text-shadow: 0 1px 4px #000; }
 
 
 
 
 .casino-hero {
+  position: relative;
   display: block;
+  height: var(--banner-height);
+  overflow: hidden;
   border: 1px solid var(--line);
   background: #17140f;
   color: var(--soft-gold);
   text-decoration: none;
 }
 .casino-hero:hover { border-color: var(--gold); }
-.casino-hero h1 { margin: 0; }
-.casino-hero img { display: block; width: 100%; height: auto; }
+.casino-hero h1 { height: 100%; margin: 0; }
+.casino-hero img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: left center; }
 .casino-hero-action {
-  display: block;
-  padding: .55rem clamp(.75rem, 3vw, 1.5rem);
-  text-align: right;
+  position: absolute;
+  right: .5rem;
+  bottom: .35rem;
+  padding: .1rem .35rem;
   color: var(--gold);
-  font-size: .9rem;
+  background: #12100de0;
+  font-size: clamp(.68rem, 2vw, .8rem);
   font-weight: 700;
 }
 
@@ -177,9 +182,9 @@ p, li { color: var(--muted); }
   isolation: isolate;
   display: grid;
   align-content: center;
-  min-height: clamp(6.5rem, 20vw, 11rem);
+  height: var(--banner-height);
   overflow: hidden;
-  padding: clamp(.9rem, 3.5vw, 2rem);
+  padding: .6rem clamp(.9rem, 3.5vw, 2rem);
   border: 1px solid var(--line);
   color: var(--soft-gold);
   background: #191611;
@@ -194,4 +199,16 @@ p, li { color: var(--muted); }
 }
 .featured-title { display: block; font-size: clamp(1.1rem, 4vw, 1.9rem); line-height: 1.25; }
 .featured-action { display: block; margin-top: .3rem; font-size: clamp(.8rem, 2vw, .95rem); color: var(--gold); }
+
+
+
+
+.home-footer .footer-inner {
+  display: grid;
+  justify-content: center;
+  justify-items: center;
+  gap: .45rem;
+  text-align: center;
+}
+.home-footer .footer-inner a { margin-left: 0; }
 
