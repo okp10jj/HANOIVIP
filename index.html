@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="하노이 여행자를 위한 공항 왕복 픽업 문의, 카지노·홀덤 현장 시설 이용 유의사항, 허가 환전소 이용 안내.">
+  <meta name="theme-color" content="#10100f">
+  <title>HANOI VIP | 하노이 여행·공항 픽업 안내</title>
+  <style>
+:root {
+  color-scheme: dark;
+  --bg: #10100f;
+  --panel: #191713;
+  --line: #51432e;
+  --gold: #e7bf79;
+  --soft-gold: #f4deb0;
+  --text: #faf4e9;
+  --muted: #c8c0b2;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 1rem/1.7 system-ui, "Malgun Gothic", sans-serif;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 5px; }
+[hidden] { display: none !important; }
+.skip { position: absolute; left: 1rem; top: -6rem; background: var(--bg); padding: .6rem; z-index: 2; }
+.skip:focus { top: 1rem; }
+.wrap { width: min(100% - 3rem, 72rem); margin-inline: auto; }
+.site-header, .site-footer { border-block-end: 1px solid var(--line); }
+.header-inner, .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.header-inner { min-height: 4.8rem; padding-block: .65rem; }
+.brand { font: bold 1.22rem Georgia, serif; text-decoration: none; letter-spacing: .13em; white-space: nowrap; }
+.brand span, .eyebrow, .reference, .handle { color: var(--gold); }
+nav { display: flex; gap: clamp(.8rem, 3vw, 2rem); flex-wrap: wrap; }
+nav a, .footer-inner a { text-decoration: none; }
+nav a:hover, .footer-inner a:hover { color: var(--gold); }
+.hero {
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid var(--line);
+  background: radial-gradient(ellipse at 87% 32%, #3d2d18 0%, #18140f 37%, #10100f 75%);
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: clamp(17rem, 54vw, 46rem);
+  aspect-ratio: 1;
+  top: 50%;
+  right: -9%;
+  transform: translateY(-50%) rotate(32deg);
+  border: 1px solid #e7bf7955;
+  box-shadow: 0 0 0 1.5rem #e7bf7910, 0 0 0 3rem #e7bf790c, 0 0 0 4.5rem #e7bf7909;
+}
+.hero-inner { padding-block: clamp(5rem, 13vw, 10rem); }
+.eyebrow { margin: 0 0 .8rem; font-weight: 700; letter-spacing: .11em; font-size: .86rem; }
+h1, h2, h3, p { margin-top: 0; }
+h1 { margin-bottom: 1.25rem; font: 400 clamp(2.65rem, 10vw, 8.5rem)/.95 Georgia, serif; letter-spacing: -.055em; }
+h1 em { color: var(--soft-gold); }
+h2 { font-size: clamp(1.65rem, 4vw, 2.6rem); line-height: 1.22; margin-bottom: 1.3rem; }
+h3 { font-size: 1.13rem; margin-bottom: .55rem; }
+p, li { color: var(--muted); }
+.hero-copy { max-width: 31rem; font-size: 1.1rem; margin-bottom: 1.65rem; }
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .6rem;
+  padding: .55rem .9rem;
+  min-height: 2.75rem;
+  border: 1px solid var(--gold);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+.primary { background: var(--gold); color: #15110a; }
+.primary:hover { background: var(--soft-gold); }
+.secondary { color: var(--soft-gold); background: transparent; }
+.secondary:hover { background: #e7bf791c; }
+.section { padding-block: clamp(2.6rem, 7vw, 5rem); }
+.cards, .pickup, .channels { display: grid; gap: 1rem; }
+.cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.card, .pickup, .channel { background: var(--panel); border: 1px solid var(--line); padding: clamp(1.1rem, 3vw, 1.8rem); }
+.card { border-top-color: var(--gold); }
+.card p:last-child, .details p:last-child { margin-bottom: 0; }
+.reference { display: inline-block; font-size: .875rem; text-underline-offset: .2em; }
+#pickup { padding-top: 0; }
+.pickup { grid-template-columns: 1.25fr 1fr; gap: clamp(1.5rem, 5vw, 4rem); }
+.details { border-left: 1px solid var(--line); padding-left: clamp(1.25rem, 4vw, 3rem); }
+.details ul { padding-left: 1.25rem; margin: 0 0 .75rem; }
+.contact { padding-top: 0; }
+.channels { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.channel { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .8rem; }
+.channel h3 { margin-bottom: 0; }
+.handle { user-select: all; }
+.status { margin: .65rem 0 0; }
+.status:empty { margin: 0; }
+.site-footer { border-block: 1px solid var(--line) 0; color: var(--muted); }
+.footer-inner { justify-content: flex-start; padding-block: 1.5rem; }
+.footer-inner a { margin-left: auto; }
+@media (max-width: 48rem) {
+  .cards, .pickup, .channels { grid-template-columns: 1fr; }
+  .details { border-left: 0; border-top: 1px solid var(--line); padding: 1.25rem 0 0; }
+}
+@media (max-width: 30rem) {
+  .wrap { width: calc(100% - 2rem); }
+  .hero::after { right: -42%; opacity: .65; }
+}
+
+
+.detail-title { font: 700 clamp(2rem, 6vw, 4rem)/1.15 system-ui, "Malgun Gothic", sans-serif; letter-spacing: -.035em; }
+.card h2 { font-size: 1.25rem; }
+.card ul { padding-left: 1.2rem; }
+
+/* Homepage layout */
+.home { width: min(100% - 2rem, 57rem); }
+.home-masthead { padding-block: clamp(1.35rem, 4vw, 2.6rem); text-align: center; }
+.home-masthead .brand { font-size: clamp(1.55rem, 4vw, 2.25rem); }
+.home-banner {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  align-content: center;
+  min-height: clamp(13rem, 30vw, 21rem);
+  padding: clamp(1.35rem, 5vw, 3.5rem);
+  border: 1px solid var(--line);
+  background: radial-gradient(ellipse at right, #493117, #21190f 39%, #151310 75%);
+}
+.home-banner::before, .home-banner::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 42%;
+  aspect-ratio: 1;
+  inset-block-start: 50%;
+  inset-inline-end: 4%;
+  transform: translateY(-50%) rotate(45deg);
+  border: 1px solid #e7bf7966;
+  box-shadow: 0 0 0 1rem #e7bf7910, 0 0 0 2rem #e7bf7909;
+}
+.home-banner::after { width: 29%; inset-inline-end: 10.5%; box-shadow: none; }
+.home-banner h1 { font-size: clamp(1.75rem, 5.8vw, 4rem); font-family: inherit; font-weight: 700; line-height: 1.14; letter-spacing: -.045em; margin-bottom: .65rem; }
+.home-banner p { margin: 0; max-width: 29rem; }
+.home-menu, .home .channels { display: grid; gap: clamp(.65rem, 2vw, 1.1rem); }
+.home-menu { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-block: clamp(.75rem, 2vw, 1.2rem) clamp(1.4rem, 4vw, 2.6rem); }
+.home-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: clamp(8.8rem, 25vw, 12.5rem);
+  padding: clamp(.8rem, 3vw, 1.65rem);
+  background: linear-gradient(145deg, #251e14, #181612 65%);
+  border: 1px solid var(--line);
+  text-decoration: none;
+}
+.home-tile:hover { border-color: var(--gold); background: #2b2116; }
+.tile-icon { color: var(--gold); font: 1.45rem/1 Georgia, serif; margin-bottom: auto; }
+.tile-title { color: var(--soft-gold); margin: .55rem 0 .15rem; font-size: clamp(1.02rem, 3.5vw, 1.6rem); line-height: 1.28; }
+.tile-desc { color: var(--muted); font-size: clamp(.76rem, 2vw, .95rem); line-height: 1.45; }
+.tile-arrow { position: absolute; top: clamp(.8rem, 3vw, 1.65rem); right: clamp(.8rem, 3vw, 1.65rem); color: var(--gold); }
+.home .channels { grid-template-columns: 1fr; }
+.home .channel { padding-block: .85rem; background: #1d1811; }
+.home-contact { scroll-margin-top: 1rem; }
+.home-contact h2 { font-size: 1.22rem; margin-bottom: .75rem; }
+.home #pickup { margin-block: clamp(1.6rem, 5vw, 3rem); scroll-margin-top: 1rem; }
+@media (max-width: 30rem) {
+  .home-banner::before, .home-banner::after { opacity: .48; }
+}
+
+
+</style>
+</head>
+<body id="top">
+  <a class="skip" href="#main">본문 바로가기</a>
+  <header class="home-masthead">
+    <a class="brand" href="index.html">HANOI <span>VIP</span></a>
+  </header>
+  <main class="wrap home" id="main" tabindex="-1">
+    <section class="home-banner" aria-labelledby="hero-title">
+      <h1 id="hero-title">하노이 여행 안내</h1>
+      <p>현장 시설과 환전소 이용부터 공항 왕복 픽업 문의까지.</p>
+    </section>
+    <nav class="home-menu" id="guide" aria-label="여행 안내 메뉴">
+      <a class="home-tile" href="casino.html">
+        <span class="tile-icon" aria-hidden="true">♠</span>
+        <strong class="tile-title">카지노 VIP</strong>
+        <span class="tile-desc">현장 시설과 방문 유의사항</span>
+        <span class="tile-arrow" aria-hidden="true">↗</span>
+      </a>
+      <a class="home-tile" href="casino.html#holdem">
+        <span class="tile-icon" aria-hidden="true">♦</span>
+        <strong class="tile-title">홀덤 VIP</strong>
+        <span class="tile-desc">포커룸 운영 정보</span>
+        <span class="tile-arrow" aria-hidden="true">↗</span>
+      </a>
+      <a class="home-tile" href="exchange.html">
+        <span class="tile-icon" aria-hidden="true">⇄</span>
+        <strong class="tile-title">환전</strong>
+        <span class="tile-desc">은행·허가 환전소 이용</span>
+        <span class="tile-arrow" aria-hidden="true">↗</span>
+      </a>
+      <a class="home-tile" href="#pickup">
+        <span class="tile-icon" aria-hidden="true">✈</span>
+        <strong class="tile-title">공항 픽업 문의</strong>
+        <span class="tile-desc">공항과 숙소 간 왕복 이동</span>
+        <span class="tile-arrow" aria-hidden="true">↓</span>
+      </a>
+    </nav>
+    <section class="home-contact" id="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title">일반 여행·픽업 문의</h2>
+      <div class="channels">
+        <div class="channel">
+          <div><h3>카카오톡</h3><span id="kakao-id" class="handle">ev7988</span></div>
+          <button class="button secondary" id="copy-kakao" type="button" hidden>ID 복사</button>
+        </div>
+        <div class="channel">
+          <div><h3>텔레그램</h3><span class="handle">@ckvin79</span></div>
+          <a class="button secondary" href="https://t.me/ckvin79">채팅 열기 <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <p id="copy-status" class="status" role="status"></p>
+    </section>
+
+    <section id="pickup" aria-labelledby="pickup-title">
+      <div class="pickup">
+        <div>
+          <p class="eyebrow">공항 ↔ 숙소</p>
+          <h2 id="pickup-title">공항 왕복 픽업</h2>
+          <p>일반 여행 문의 채널에서 공항과 숙소 간 왕복 차량 이용 가능 여부를 문의할 수 있습니다.</p>
+          <a class="button secondary" href="#contact">픽업 문의 채널 보기 <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="details">
+          <h3>문의 시 알려주실 내용</h3>
+          <ul><li>도착·출발 날짜와 시간, 항공편명</li><li>공항과 숙소 또는 목적지</li><li>탑승 인원과 수하물 개수</li></ul>
+          <p>차량 이용 가능 여부와 조건은 문의 후 확인해 주세요.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner"><span class="brand">HANOI <span>VIP</span></span><span>하노이 여행·공항 픽업 안내</span><a href="#top">맨 위로 ↑</a></div>
+  </footer>
+<script>
+const copyButton = document.querySelector("#copy-kakao");
+const kakaoId = document.querySelector("#kakao-id");
+const status = document.querySelector("#copy-status");
+
+copyButton.hidden = false;
+copyButton.addEventListener("click", async () => {
+  const id = kakaoId.textContent.trim();
+  status.textContent = "";
+
+  try {
+    await navigator.clipboard.writeText(id);
+    status.textContent = "카카오톡 ID를 복사했습니다.";
+  } catch {
+    const selection = window.getSelection();
+    const range = document.createRange();
+    range.selectNodeContents(kakaoId);
+    selection.removeAllRanges();
+    selection.addRange(range);
+    status.textContent = "자동 복사를 사용할 수 없습니다. 표시된 ID를 직접 복사해 주세요.";
+  }
+});
+
+
+</script>
+</body>
+</html>
+
+
+
+
+
+
