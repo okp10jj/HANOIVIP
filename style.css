@@ -262,3 +262,23 @@ p, li { color: var(--muted); }
 
 
 
+
+@supports (background-clip: text) {
+  .home-masthead .home-brand-name,
+  .home-menu .tile-title {
+    background: linear-gradient(105deg, #fff3d7 37%, #ffce70 46%, #fffbe9 50%, #f0b754 54%, #fff3d7 63%);
+    background-size: 270% 100%;
+    background-clip: text;
+    color: transparent;
+    animation: footer-gold-shimmer 4.5s ease-in-out infinite;
+  }
+  .home-masthead .home-brand-name span,
+  .home-menu .home-tile:hover .tile-title { color: transparent; }
+  .home-menu .home-tile:nth-child(2) .tile-title { animation-delay: -.65s; }
+  .home-menu .home-tile:nth-child(3) .tile-title { animation-delay: -1.3s; }
+  .home-menu .home-tile:nth-child(4) .tile-title { animation-delay: -1.95s; }
+  @media (prefers-reduced-motion: reduce) {
+    .home-masthead .home-brand-name,
+    .home-menu .tile-title { animation: none; }
+  }
+}
