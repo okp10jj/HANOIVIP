@@ -115,7 +115,14 @@ p, li { color: var(--muted); }
 /* Homepage layout */
 .home { width: min(100% - 2rem, 57rem); --banner-height: clamp(5.5rem, 13vw, 7rem); }
 .home-masthead { padding-block: clamp(1.35rem, 4vw, 2.6rem); text-align: center; }
-.home-masthead .brand { font-size: clamp(1.55rem, 4vw, 2.25rem); }
+.home-masthead .brand {
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(.4rem, 1.6vw, .75rem);
+  font-size: clamp(1.8rem, 4.6vw, 2.7rem);
+}
+.home-brand-icon { display: block; width: 1.4em; height: 1.4em; }
+.home-brand-name { font: inherit; }
 .home-menu { display: grid; gap: clamp(.65rem, 2vw, 1.1rem); }
 .home-menu { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-block: clamp(.75rem, 2vw, 1.2rem) clamp(1.4rem, 4vw, 2.6rem); }
 .home-tile {
@@ -237,6 +244,8 @@ p, li { color: var(--muted); }
 @media (prefers-reduced-motion: reduce) {
   .footer-casino-note { animation: none; }
 }
+
+
 
 
 
