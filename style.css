@@ -147,7 +147,18 @@ p, li { color: var(--muted); }
   content: "";
   background: linear-gradient(0deg, #080706f5, #08070679 39%, #08070608 75%);
 }
-.home-tile:hover { border-color: var(--gold); }
+.home-tile {
+  border-radius: clamp(.85rem, 2vw, 1.25rem);
+  box-shadow: 0 19px 34px -7px #000f, 0 7px 13px #000e, 0 0 23px #d49a4652;
+  transition: box-shadow .2s ease, border-color .2s ease;
+}
+.home-tile:hover, .home-tile:focus-visible {
+  border-color: var(--gold);
+  box-shadow: 0 24px 41px -8px #000f, 0 9px 16px #000e, 0 0 30px #e7bf7980;
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-tile { transition: none; }
+}
 .home-tile:hover .tile-title { color: var(--gold); }
 .tile-title { font-size: clamp(1.02rem, 3.8vw, 1.8rem); line-height: 1.24; }
 .tile-arrow { position: absolute; top: .65rem; right: .75rem; color: #fff3d7; text-shadow: 0 1px 4px #000; }
@@ -244,6 +255,8 @@ p, li { color: var(--muted); }
 @media (prefers-reduced-motion: reduce) {
   .footer-casino-note { animation: none; }
 }
+
+
 
 
 
