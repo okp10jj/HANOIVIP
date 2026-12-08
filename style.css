@@ -212,3 +212,27 @@ p, li { color: var(--muted); }
 }
 .home-footer .footer-inner a { margin-left: 0; }
 
+
+.footer-casino-note {
+  margin: .1rem 0;
+  color: var(--gold);
+  font-size: clamp(1.15rem, 4.4vw, 1.65rem);
+  font-weight: 700;
+}
+@supports (background-clip: text) {
+  .footer-casino-note {
+    background: linear-gradient(105deg, #e7bf79 35%, #fff3cc 50%, #e7bf79 65%);
+    background-size: 230% 100%;
+    background-clip: text;
+    color: transparent;
+    animation: footer-gold-shimmer 5s ease-in-out infinite;
+  }
+}
+@keyframes footer-gold-shimmer {
+  0%, 18% { background-position: 100% 50%; }
+  70%, 100% { background-position: 0% 50%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .footer-casino-note { animation: none; }
+}
+
