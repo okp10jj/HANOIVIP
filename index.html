@@ -356,6 +356,47 @@ body:has(.floating-contact) { padding-bottom: calc(6.5rem + env(safe-area-inset-
   .floating-contact { inset-block: 50% auto; transform: translateY(-50%); }
   body:has(.floating-contact) { padding-bottom: 0; }
 }
+
+body { text-shadow: 0 1px 2px #0009; }
+h1, h2, h3, .brand, .tile-title, .featured-title {
+  text-shadow: 0 2px 3px #000d, 0 4px 8px #0009;
+}
+.home-tabs a, .button, .floating-contact a {
+  text-shadow: 0 1px 2px #000c;
+}
+.primary, .floating-contact .contact-kakao {
+  text-shadow: 0 1px 1px #fff7;
+}
+@supports (background-clip: text) {
+  .home-masthead .home-brand-name, .home-menu .tile-title, .footer-casino-note {
+    text-shadow: none;
+    filter: drop-shadow(0 2px 1px #000f) drop-shadow(0 3px 4px #000c);
+  }
+}
+
+.home-tabs a {
+  position: relative;
+  overflow: hidden;
+}
+.home-tabs a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(110deg, transparent 35%, #fff2c72e 49%, transparent 63%);
+  transform: translateX(-110%);
+  animation: top-tab-shimmer 5s ease-in-out infinite;
+}
+.home-tabs a:nth-child(2)::after { animation-delay: .35s; }
+.home-tabs a:nth-child(3)::after { animation-delay: .7s; }
+.home-tabs a:nth-child(4)::after { animation-delay: 1.05s; }
+@keyframes top-tab-shimmer {
+  0%, 12% { transform: translateX(-110%); }
+  42%, 100% { transform: translateX(110%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-tabs a::after { animation: none; }
+}
 </style>
 </head>
 <body id="top">
@@ -418,6 +459,8 @@ body:has(.floating-contact) { padding-bottom: calc(6.5rem + env(safe-area-inset-
   </nav>
 </body>
 </html>
+
+
 
 
 
