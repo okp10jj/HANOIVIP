@@ -397,6 +397,26 @@ h1, h2, h3, .brand, .tile-title, .featured-title {
 @media (prefers-reduced-motion: reduce) {
   .home-tabs a::after { animation: none; }
 }
+
+#detail-contact .channel .button {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+#detail-contact .channel .button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(110deg, transparent 29%, #ffe7af59 49%, transparent 69%);
+  transform: translateX(-110%);
+  animation: top-tab-shimmer 4s ease-in-out infinite;
+}
+#detail-contact .channel + .channel .button::after { animation-delay: .5s; }
+@media (prefers-reduced-motion: reduce) {
+  #detail-contact .channel .button::after { animation: none; }
+}
 </style>
 </head>
 <body id="top">
@@ -459,6 +479,7 @@ h1, h2, h3, .brand, .tile-title, .featured-title {
   </nav>
 </body>
 </html>
+
 
 
 
