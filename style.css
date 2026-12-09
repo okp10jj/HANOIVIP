@@ -318,3 +318,32 @@ p, li { color: var(--muted); }
 .home-tabs a[href="holdem.html"] { --tab-accent: #e0c2ff; --tab-background: #322144; }
 .home-tabs a[href="exchange.html"] { --tab-accent: #a5f1cd; --tab-background: #17352b; }
 .home-tabs a[href="pickup.html"] { --tab-accent: #b6dcff; --tab-background: #1b304b; }
+
+.floating-contact {
+  position: fixed;
+  z-index: 5;
+  inset-inline-end: max(.65rem, env(safe-area-inset-right));
+  inset-block-end: calc(.65rem + env(safe-area-inset-bottom));
+  display: grid;
+  gap: .4rem;
+}
+.floating-contact a {
+  display: grid;
+  place-items: center;
+  min-height: 2.75rem;
+  padding: .4rem .7rem;
+  border: 1px solid #fff3;
+  border-radius: .6rem;
+  box-shadow: 0 4px 13px #0009;
+  font-size: .82rem;
+  font-weight: 800;
+  text-decoration: none;
+}
+.floating-contact a:hover { filter: brightness(1.12); }
+.contact-kakao { background: #fee500; color: #221800; }
+.contact-telegram { background: #176898; color: #fff; }
+body:has(.floating-contact) { padding-bottom: calc(6.5rem + env(safe-area-inset-bottom)); }
+@media (min-width: 82rem) {
+  .floating-contact { inset-block: 50% auto; transform: translateY(-50%); }
+  body:has(.floating-contact) { padding-bottom: 0; }
+}
