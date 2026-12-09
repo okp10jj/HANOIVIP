@@ -282,3 +282,28 @@ p, li { color: var(--muted); }
     .home-menu .tile-title { animation: none; }
   }
 }
+
+.home-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: .45rem;
+  margin-top: clamp(.75rem, 2vw, 1.1rem);
+}
+.home-tabs a {
+  display: grid;
+  place-items: center;
+  min-height: 2.75rem;
+  padding: .35rem .4rem;
+  border: 1px solid var(--line);
+  border-radius: .55rem;
+  background: #191611;
+  color: var(--soft-gold);
+  font-size: clamp(.8rem, 2vw, .95rem);
+  font-weight: 700;
+  line-height: 1.25;
+  text-decoration: none;
+}
+.home-tabs a:hover, .home-tabs a:focus-visible { border-color: var(--gold); }
+@media (max-width: 36rem) {
+  .home-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
