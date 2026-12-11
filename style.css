@@ -469,10 +469,10 @@ h1, h2, h3, .brand, .tile-title, .featured-title {
 }
 
 #poker-room-title {
-  background: linear-gradient(90deg, #120e0be0, #120e0bad 54%, #120e0bd9), url("holdem-title-background.jpg") center / cover no-repeat;
+  background: linear-gradient(90deg, #120e0b99, #120e0b85 54%, #120e0b94), url("holdem-title-background.jpg") center / cover no-repeat;
 }
 .card.holdem-photo-card {
-  background: linear-gradient(#120e0bc4, #120e0bf2), var(--holdem-card-image) center / cover no-repeat;
+  background: linear-gradient(#120e0b85, #120e0bc4), var(--holdem-card-image) center / cover no-repeat;
 }
 .holdem-photo-card h3 { color: var(--soft-gold); }
 .holdem-photo-card p, .holdem-photo-card li { color: var(--text); }
@@ -481,7 +481,7 @@ h1, h2, h3, .brand, .tile-title, .featured-title {
 .holdem-refreshments { --holdem-card-image: url("casino-offer-background.jpg"); }
 
 .card.exchange-photo-card {
-  background: linear-gradient(120deg, #120e0be8, #120e0b9e 100%), url("exchange-card-background.jpg") var(--exchange-image-position, center) / cover no-repeat;
+  background: linear-gradient(120deg, #120e0bc4, #120e0b70 100%), url("exchange-card-background.jpg") var(--exchange-image-position, center) / cover no-repeat;
 }
 .exchange-photo-card:nth-child(2) { --exchange-image-position: right center; }
 .exchange-photo-card:nth-child(3) { --exchange-image-position: 25% center; }
@@ -489,7 +489,8 @@ h1, h2, h3, .brand, .tile-title, .featured-title {
 .exchange-photo-card p, .exchange-photo-card li { color: var(--text); }
 
 .card.pickup-service-card {
-  background: linear-gradient(90deg, #120e0bf0, #120e0bba 58%, #120e0b58), url("holdem-pickup-background.jpg") 66% center / cover no-repeat;
+  background: linear-gradient(90deg, #120e0bbd, #120e0b80 58%, #120e0b30), url("holdem-pickup-background.jpg") 66% center / cover no-repeat;
 }
 .pickup-service-card h2 { color: var(--soft-gold); }
 .pickup-service-card li { color: var(--text); }
+
