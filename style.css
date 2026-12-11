@@ -434,7 +434,7 @@ h1, h2, h3, .brand, .tile-title, .featured-title {
 .detail-centered .card ul { padding-inline-start: 0; list-style-position: inside; }
 
 
-.casino-offer p, .casino-offer ul { text-align: start; }
+.casino-offer h3, .casino-offer p, .casino-offer ul { text-align: start; }
 .detail-centered .casino-offer ul { padding-inline-start: 1.2rem; list-style-position: outside; }
 
 .floating-contact a {
@@ -456,3 +456,4 @@ h1, h2, h3, .brand, .tile-title, .featured-title {
 @media (prefers-reduced-motion: reduce) {
   .floating-contact a::after { animation: none; }
 }
+
