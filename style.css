@@ -507,3 +507,17 @@ body {
   user-select: none;
 }
 
+
+.footer-brand-message {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  justify-items: center;
+  gap: clamp(.4rem, 2vw, .9rem);
+  max-width: 100%;
+}
+.footer-brand-icon {
+  display: block;
+  width: clamp(1.5rem, 5vw, 2.75rem);
+  height: auto;
+}
