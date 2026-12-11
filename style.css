@@ -474,6 +474,8 @@ h1, h2, h3, .brand, .tile-title, .featured-title {
 .card.holdem-photo-card {
   background: linear-gradient(#120e0b85, #120e0bc4), var(--holdem-card-image) center / cover no-repeat;
 }
+.holdem-photo-card { text-align: start; }
+.detail-centered .holdem-photo-card ul { padding-inline-start: 1.2rem; list-style-position: outside; }
 .holdem-photo-card h3 { color: var(--soft-gold); }
 .holdem-photo-card p, .holdem-photo-card li { color: var(--text); }
 .holdem-pickup { --holdem-card-image: url("holdem-pickup-background.jpg"); }
@@ -504,3 +506,4 @@ body {
   -webkit-user-select: none;
   user-select: none;
 }
+
