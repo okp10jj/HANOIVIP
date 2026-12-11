@@ -494,3 +494,13 @@ h1, h2, h3, .brand, .tile-title, .featured-title {
 .pickup-service-card h2 { color: var(--soft-gold); }
 .pickup-service-card li { color: var(--text); }
 
+
+
+body {
+  -webkit-user-select: none;
+  user-select: none;
+}
+.handle {
+  -webkit-user-select: none;
+  user-select: none;
+}

@@ -8,10 +8,12 @@ document.addEventListener("copy", (event) => {
   }
 });
 
-for (const eventName of ["contextmenu", "dragstart"]) {
-  document.addEventListener(eventName, (event) => {
-    if (event.target instanceof HTMLImageElement) {
-      event.preventDefault();
-    }
-  });
-}
+document.addEventListener("contextmenu", (event) => {
+  event.preventDefault();
+});
+
+document.addEventListener("dragstart", (event) => {
+  if (event.target instanceof HTMLImageElement) {
+    event.preventDefault();
+  }
+});

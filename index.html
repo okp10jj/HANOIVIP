@@ -443,7 +443,12 @@ h1, h2, h3, .brand, .tile-title, .featured-title {
 .detail-centered .card ul { padding-inline-start: 0; list-style-position: inside; }
 
 
-.casino-offer p, .casino-offer ul { text-align: start; }
+.card.casino-offer {
+  background: linear-gradient(90deg, #100d09fa, #100d09de 53%, #100d096b), url("casino-offer-background.jpg") 67% center / cover no-repeat;
+}
+.casino-offer h3 { color: var(--soft-gold); }
+.casino-offer p, .casino-offer li { color: var(--text); }
+.casino-offer h3, .casino-offer p, .casino-offer ul { text-align: start; }
 .detail-centered .casino-offer ul { padding-inline-start: 1.2rem; list-style-position: outside; }
 
 .floating-contact a {
@@ -464,6 +469,49 @@ h1, h2, h3, .brand, .tile-title, .featured-title {
 .floating-contact .contact-telegram::after { animation-delay: .55s; }
 @media (prefers-reduced-motion: reduce) {
   .floating-contact a::after { animation: none; }
+}
+
+
+
+#resort-casino-title {
+  background: linear-gradient(90deg, #120e0be0, #120e0bad 54%, #120e0bd9), url("casino-offer-background.jpg") center 43% / cover no-repeat;
+}
+
+#poker-room-title {
+  background: linear-gradient(90deg, #120e0b99, #120e0b85 54%, #120e0b94), url("holdem-title-background.jpg") center / cover no-repeat;
+}
+.card.holdem-photo-card {
+  background: linear-gradient(#120e0b85, #120e0bc4), var(--holdem-card-image) center / cover no-repeat;
+}
+.holdem-photo-card h3 { color: var(--soft-gold); }
+.holdem-photo-card p, .holdem-photo-card li { color: var(--text); }
+.holdem-pickup { --holdem-card-image: url("holdem-pickup-background.jpg"); }
+.holdem-game { --holdem-card-image: url("holdem-game-background.jpg"); }
+.holdem-refreshments { --holdem-card-image: url("casino-offer-background.jpg"); }
+
+.card.exchange-photo-card {
+  background: linear-gradient(120deg, #120e0bc4, #120e0b70 100%), url("exchange-card-background.jpg") var(--exchange-image-position, center) / cover no-repeat;
+}
+.exchange-photo-card:nth-child(2) { --exchange-image-position: right center; }
+.exchange-photo-card:nth-child(3) { --exchange-image-position: 25% center; }
+.exchange-photo-card h2 { color: var(--soft-gold); }
+.exchange-photo-card p, .exchange-photo-card li { color: var(--text); }
+
+.card.pickup-service-card {
+  background: linear-gradient(90deg, #120e0bbd, #120e0b80 58%, #120e0b30), url("holdem-pickup-background.jpg") 66% center / cover no-repeat;
+}
+.pickup-service-card h2 { color: var(--soft-gold); }
+.pickup-service-card li { color: var(--text); }
+
+
+
+body {
+  -webkit-user-select: none;
+  user-select: none;
+}
+.handle {
+  -webkit-user-select: none;
+  user-select: none;
 }
 </style>
 </head>
@@ -530,16 +578,19 @@ document.addEventListener("copy", (event) => {
   }
 });
 
-for (const eventName of ["contextmenu", "dragstart"]) {
-  document.addEventListener(eventName, (event) => {
-    if (event.target instanceof HTMLImageElement) {
-      event.preventDefault();
-    }
-  });
-}
+document.addEventListener("contextmenu", (event) => {
+  event.preventDefault();
+});
+
+document.addEventListener("dragstart", (event) => {
+  if (event.target instanceof HTMLImageElement) {
+    event.preventDefault();
+  }
+});
 </script>
 </body>
 </html>
+
 
 
 
