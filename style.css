@@ -408,3 +408,31 @@ h1, h2, h3, .brand, .tile-title, .featured-title {
 @media (prefers-reduced-motion: reduce) {
   #detail-contact .channel .button::after { animation: none; }
 }
+
+.casino-detail-title {
+  color: var(--soft-gold);
+  font-size: clamp(1.75rem, 6vw, 4.1rem);
+  text-align: center;
+  text-wrap: balance;
+  text-shadow: 0 3px 4px #000d, 0 0 18px #d6a44b66;
+}
+
+.casino-intro-title {
+  padding: .7em .55em;
+  border: 1px solid #98713c;
+  border-radius: .7rem;
+  background: linear-gradient(115deg, #21190f, #332514, #21190f);
+  color: var(--soft-gold);
+  font-size: clamp(1.25rem, 4.4vw, 2.5rem);
+  line-height: 1.25;
+  text-align: center;
+  text-wrap: balance;
+  text-shadow: 0 2px 4px #000d, 0 0 15px #e7bf7966;
+}
+
+.detail-centered { text-align: center; }
+.detail-centered .card ul { padding-inline-start: 0; list-style-position: inside; }
+
+
+.casino-offer p, .casino-offer ul { text-align: start; }
+.detail-centered .casino-offer ul { padding-inline-start: 1.2rem; list-style-position: outside; }
